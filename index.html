@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Pizza | The Crown Jewel of Crust</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif:['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        imperial: "#C41E3A",   // Imperial Red
+                        crust: "#F4A460",      // Golden Crust
+                        charcoal: "#1A1A1A",   // Deep Charcoal
+                        royalWhite: "#FDFBF7", // Soft background
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: 0, transform: 'translateY(20px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-royalWhite text-charcoal font-sans pt-20">
+
+    <!-- Sticky Royal Navigation -->
+    <header class="fixed top-0 w-full bg-charcoal/95 backdrop-blur-md z-50 border-b border-imperial/20 text-white transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <span class="text-3xl font-serif text-crust">👑</span>
+                <span class="text-2xl font-serif font-bold tracking-tight">KING PIZZA</span>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium">
+                <a href="#menu" class="hover:text-crust transition-colors">Menu</a>
+                <a href="#loyalty" class="hover:text-crust transition-colors">Royal Court</a>
+            </nav>
+            <button class="bg-imperial hover:bg-red-700 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-transform hover:scale-105 active:scale-95">
+                Order Now
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Stage 2: Hero Section -->
+        <section id="hero" class="relative w-full min-h-[90vh] flex flex-col lg:flex-row bg-charcoal text-royalWhite overflow-hidden">
+            <!-- Left Content -->
+            <div class="flex-1 flex flex-col justify-center px-8 lg:px-20 z-10 space-y-8 py-20 lg:py-0">
+                <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-tight opacity-0 animate-fade-in-up">
+                    The <span class="text-crust">Crown Jewel</span> <br /> of Crust.
+                </h1>
+                <p class="text-lg lg:text-xl max-w-lg text-gray-300 opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Hand-tossed. Wood-fired. Fit for royalty. Claim your slice of perfection delivered in under 30 minutes.
+                </p>
+                <div class="flex gap-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <button class="bg-imperial text-white px-8 py-4 rounded-full text-xl font-bold shadow-[0_0_20px_rgba(196,30,58,0.4)] hover:shadow-[0_0_30px_rgba(196,30,58,0.6)] transition-all transform hover:-translate-y-1">
+                        Order for Delivery
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Video Placeholder & Floating Feed -->
+            <div class="flex-1 relative bg-gray-900 min-h-[50vh] lg:min-h-full">
+                <!-- Background Image (Replaces 4K Video Placeholder) -->
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-70 mix-blend-overlay"></div>
+                
+                <!-- Play Icon -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                   <div class="w-24 h-24 border-4 border-crust rounded-full flex items-center justify-center pl-2 text-crust text-4xl cursor-pointer hover:scale-110 transition-transform bg-charcoal/50 backdrop-blur-sm">▶</div>
+                </div>
+                
+                <!-- Floating Live Feed -->
+                <div id="live-feed" class="absolute bottom-10 left-10 lg:left-[-50px] bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-2xl flex items-center gap-3 animate-float transition-opacity duration-500 z-20">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <p id="live-feed-text" class="text-sm font-medium text-white">King Pizza just delivered to Downtown! 🍕</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stage 3: Interactive Menu Section -->
+        <section id="menu" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif font-bold text-charcoal mb-4">The Royal Banquet</h2>
+                
+                <!-- Quick Filters (Injected by JS) -->
+                <div id="menu-filters" class="flex flex-wrap justify-center gap-3 mt-8"></div>
+            </div>
+
+            <!-- Menu Grid (Injected by JS) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+        </section>
+
+        <!-- Stage 4: Loyalty Loop Section -->
+        <section id="loyalty" class="bg-charcoal text-royalWhite py-20 px-6">
+            <div class="max-w-4xl mx-auto text-center border border-crust/30 rounded-3xl p-10 bg-gradient-to-br from-charcoal to-gray-900 shadow-2xl">
+                <h2 class="text-4xl font-serif font-bold text-crust mb-4">Join the Royal Court</h2>
+                <p class="text-gray-300 mb-10">Earn your crown. Buy 9 pizzas, get the 10th absolutely free.</p>
+                
+                <!-- Crown Tracker UI (Injected by JS) -->
+                <div id="crown-tracker" class="flex flex-wrap justify-center gap-4 mb-10"></div>
+
+                <form class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Welcome to the Royal Court!');">
+                    <input type="email" placeholder="Enter your email" required class="px-6 py-3 rounded-full text-charcoal outline-none focus:ring-2 focus:ring-crust flex-1" />
+                    <button type="submit" class="bg-crust text-charcoal font-bold px-8 py-3 rounded-full hover:bg-white transition-colors">
+                        Claim Title
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#111] text-gray-500 py-8 text-center text-sm">
+        <p>&copy; 2026 King Pizza. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // --- 1. LIVE FEED SIMULATOR ---
+        const feeds =[
+            "Sarah ordered the Truffle Crown!", 
+            "New delivery heading to Uptown!", 
+            "King Pizza just delivered to Downtown! 🍕",
+            "Mark just joined the Royal Court! 👑"
+        ];
+        const feedText = document.getElementById('live-feed-text');
+        const feedContainer = document.getElementById('live-feed');
+        
+        setInterval(() => {
+            // Fade out
+            feedContainer.style.opacity = '0';
+            setTimeout(() => {
+                // Change text and fade back in
+                feedText.innerText = feeds[Math.floor(Math.random() * feeds.length)];
+                feedContainer.style.opacity = '1';
+            }, 500);
+        }, 4500);
+
+
+        // --- 2. INTERACTIVE MENU ENGINE ---
+        const menuData =[
+            {
+                id: "p1",
+                name: "The Truffle Crown",
+                description: "White sauce, mozzarella, wild mushrooms, truffle oil, and a gold-flake crust.",
+                price: 50.99,
+                dietary: ["Vegetarian"],
+                image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: "p2",
+                name: "The Imperial Pepperoni",
+                description: "Double-cupped pepperoni, hot honey drizzle, fresh basil on a red sauce base.",
+                price: 99.99,
+                dietary:["Meat-Lovers"],
+                image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: "p3",
+                name: "Garden Sovereign",
+                description: "San Marzano tomatoes, vegan cheese, roasted peppers, spinach, and red onions.",
+                price: 55.99,
+                dietary: ["Vegan", "Gluten-Free", "Vegetarian"],
+                image: "https://images.unsplash.com/photo-1585238342024-78d387f4a707?q=80&w=800&auto=format&fit=crop"
+            }
+        ];
+
+        const filters =["All", "Meat-Lovers", "Vegetarian", "Vegan", "Gluten-Free"];
+        let currentFilter = "All";
+
+        const filterContainer = document.getElementById('menu-filters');
+        const gridContainer = document.getElementById('menu-grid');
+
+        // Render Filter Buttons
+        function renderFilters() {
+            filterContainer.innerHTML = '';
+            filters.forEach(f => {
+                const btn = document.createElement('button');
+                btn.innerText = f;
+                
+                // Styling logic based on active state
+                const isActive = currentFilter === f;
+                btn.className = `px-5 py-2 rounded-full text-sm font-medium transition-colors ${
+                    isActive ? "bg-imperial text-white" : "bg-gray-200 text-charcoal hover:bg-gray-300"
+                }`;
+                
+                btn.onclick = () => {
+                    currentFilter = f;
+                    renderFilters(); // Re-render buttons for active state
+                    renderMenu();    // Re-render pizzas
+                };
+                
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        // Render Pizza Grid
+        function renderMenu() {
+            gridContainer.innerHTML = '';
+            
+            // Filter logic
+            const filteredData = currentFilter === "All" 
+                ? menuData 
+                : menuData.filter(item => item.dietary.includes(currentFilter));
+            
+            // Generate HTML for each pizza
+            filteredData.forEach(item => {
+                const article = document.createElement('article');
+                article.className = "bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col transition-transform duration-300 hover:scale-[1.03]";
+                
+                article.innerHTML = `
+                    <div class="h-60 w-full relative overflow-hidden bg-gray-200">
+                        <img src="${item.image}" alt="${item.name}" class="object-cover w-full h-full" loading="lazy" />
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-serif">${item.name}</h3>
+                            <span class="text-lg font-bold text-imperial">$${item.price}</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">${item.description}</p>
+                        <button onclick="alert('Added ${item.name} to Cart!')" class="w-full bg-charcoal text-white py-3 rounded-xl font-medium hover:bg-crust transition-colors">
+                            Add to Throne 🛒
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(article);
+            });
+        }
+
+        // Initialize Menu
+        renderFilters();
+        renderMenu();
+
+
+        // --- 3. LOYALTY CROWN TRACKER ---
+        const trackerContainer = document.getElementById('crown-tracker');
+        for (let i = 1; i <= 10; i++) {
+            const div = document.createElement('div');
+            
+            // The 10th crown gets special glowing styling
+            if (i === 10) {
+                div.className = "w-14 h-14 rounded-full flex items-center justify-center border-2 border-imperial bg-imperial/20 text-imperial animate-pulse shadow-[0_0_15px_#C41E3A]";
+                div.innerHTML = `<span class="text-2xl">👑</span>`;
+            } else {
+                div.className = "w-14 h-14 rounded-full flex items-center justify-center border-2 border-gray-600 text-gray-500 bg-charcoal";
+                div.innerHTML = `<span class="text-2xl">♛</span>`;
+            }
+            trackerContainer.appendChild(div);
+        }
+    </script>
+</body>
+</html>
